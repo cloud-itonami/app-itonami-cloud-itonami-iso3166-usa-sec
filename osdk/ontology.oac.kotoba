@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-sec
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.iso3166usaseccompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-sec")
+  (:iri-base "https://itonami.cloud/ns/iso3166-usa-sec-compliance#")
+
+  (class :iso3166-usa-sec-compliance/RegulatoryAnchor
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-sec-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-sec-compliance/anchorId)
+    (:required [:iso3166-usa-sec-compliance/anchorId :iso3166-usa-sec-compliance/cfrTitle :iso3166-usa-sec-compliance/sectionLabel :iso3166-usa-sec-compliance/quotedSpan :iso3166-usa-sec-compliance/occurrenceCount :iso3166-usa-sec-compliance/isAbsenceVerified :iso3166-usa-sec-compliance/lastVerifiedAt :iso3166-usa-sec-compliance/pathwayId :iso3166-usa-sec-compliance/runId])
+    (:invariant "Every RegulatoryAnchor must have a byte-exact quotedSpan or be marked isAbsenceVerified; occurrenceCount must be non-negative when present.")
+    (:meaning "Invariant enforcer"))
+
+  (class :iso3166-usa-sec-compliance/CompliancePathway
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-sec-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-sec-compliance/pathwayId)
+    (:required [:iso3166-usa-sec-compliance/pathwayId :iso3166-usa-sec-compliance/pathwayName :iso3166-usa-sec-compliance/objectiveDescription :iso3166-usa-sec-compliance/isPubliclyAvailable :iso3166-usa-sec-compliance/operatorId])
+    (:invariant "A VerificationRun cannot complete with status 'pass' if driftCount > 0; all anchorsChecked must equal the total count of RegulatoryAnchor ob")
+    (:meaning "Pre-condition validator"))
+
+  (class :iso3166-usa-sec-compliance/CitationCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-sec-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-sec-compliance/entryId)
+    (:required [:iso3166-usa-sec-compliance/entryId :iso3166-usa-sec-compliance/findingType :iso3166-usa-sec-compliance/sourceUrl :iso3166-usa-sec-compliance/byteExactMatch :iso3166-usa-sec-compliance/verifiedAt :iso3166-usa-sec-compliance/anchorId])
+    (:invariant "An OperatorProfile with isLicensedProfessional=false must not be linked to any CompliancePathway whose objectiveDescription references licen")
+    (:meaning "Access control concept"))
+
+  (class :iso3166-usa-sec-compliance/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-sec-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-sec-compliance/operatorId)
+    (:required [:iso3166-usa-sec-compliance/operatorId :iso3166-usa-sec-compliance/operatorName :iso3166-usa-sec-compliance/jurisdictionScope :iso3166-usa-sec-compliance/isLicensedProfessional :iso3166-usa-sec-compliance/registeredAt])
+    (:invariant "Every CompliancePathway must be linked to at least one GovernanceArtifact of type 'governance' before its isPubliclyAvailable flag can be se")
+    (:meaning "Structural constraint"))
+
+  (class :iso3166-usa-sec-compliance/GovernanceArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-sec-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-sec-compliance/artifactId)
+    (:required [:iso3166-usa-sec-compliance/artifactId :iso3166-usa-sec-compliance/artifactType :iso3166-usa-sec-compliance/filePath :iso3166-usa-sec-compliance/licenseIdentifier :iso3166-usa-sec-compliance/lastModifiedAt :iso3166-usa-sec-compliance/pathwayId])
+    (:invariant "A CitationCatalogEntry must have exactly one findingType value from {quote, occurrence-count, checked-absence}; no entry may carry more than")
+    (:meaning "Data integrity rule"))
+
+  (class :iso3166-usa-sec-compliance/VerificationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-sec-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-sec-compliance/runId)
+    (:required [:iso3166-usa-sec-compliance/runId :iso3166-usa-sec-compliance/status :iso3166-usa-sec-compliance/anchorsChecked :iso3166-usa-sec-compliance/driftCount :iso3166-usa-sec-compliance/startedAt :iso3166-usa-sec-compliance/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single execution of tools/verify_citations.cljk that re-fetches all regulatory anchors and checks for drift."))
+
+  (relation :iso3166-usa-sec-compliance/pathwayContainsAnchor
+    (:from :iso3166-usa-sec-compliance/CompliancePathway)
+    (:to :iso3166-usa-sec-compliance/RegulatoryAnchor)
+    (:foreign-key :iso3166-usa-sec-compliance/pathwayId))
+
+  (relation :iso3166-usa-sec-compliance/anchorHasCatalogEntry
+    (:from :iso3166-usa-sec-compliance/RegulatoryAnchor)
+    (:to :iso3166-usa-sec-compliance/CitationCatalogEntry)
+    (:foreign-key :iso3166-usa-sec-compliance/anchorId))
+
+  (relation :iso3166-usa-sec-compliance/operatorFollowsPathway
+    (:from :iso3166-usa-sec-compliance/OperatorProfile)
+    (:to :iso3166-usa-sec-compliance/CompliancePathway)
+    (:foreign-key :iso3166-usa-sec-compliance/operatorId))
+
+  (relation :iso3166-usa-sec-compliance/verificationRunCoversAnchor
+    (:from :iso3166-usa-sec-compliance/VerificationRun)
+    (:to :iso3166-usa-sec-compliance/RegulatoryAnchor)
+    (:foreign-key :iso3166-usa-sec-compliance/runId))
+
+  (relation :iso3166-usa-sec-compliance/pathwayGovernedByArtifact
+    (:from :iso3166-usa-sec-compliance/CompliancePathway)
+    (:to :iso3166-usa-sec-compliance/GovernanceArtifact)
+    (:foreign-key :iso3166-usa-sec-compliance/pathwayId))
+
+  (action :iso3166-usa-sec-compliance/register-regulatory-anchor
+    (:target :iso3166-usa-sec-compliance/RegulatoryAnchor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new verified regulatory anchor from the eCFR versioner API with byte-exact quoted spans."))
+
+  (action :iso3166-usa-sec-compliance/initiate-verification-run
+    (:target :iso3166-usa-sec-compliance/VerificationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a citation verification run that re-fetches all anchors and checks for drift."))
+
+  (action :iso3166-usa-sec-compliance/compose-compliance-pathway
+    (:target :iso3166-usa-sec-compliance/CompliancePathway)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new compliance pathway by linking regulatory anchors into a navigable sequence."))
+
+  (action :iso3166-usa-sec-compliance/enroll-operator-profile
+    (:target :iso3166-usa-sec-compliance/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register an independent operator for compliance navigation within the SEC jurisdiction scope."))
+
+  (action :iso3166-usa-sec-compliance/flag-citation-drift
+    (:target :iso3166-usa-sec-compliance/CitationCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a catalog entry as drifted when verification detects a mismatch against live source text."))
+
+)
