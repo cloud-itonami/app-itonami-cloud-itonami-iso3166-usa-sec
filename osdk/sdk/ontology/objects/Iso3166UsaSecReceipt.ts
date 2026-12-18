@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePathway } from './CompliancePathway.js';
+import type { Iso3166UsaSecSchemeEntry } from './Iso3166UsaSecSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorProfile {
+export namespace Iso3166UsaSecReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLicensedProfessional'
-    | 'jurisdictionScope'
-    | 'operatorId'
-    | 'operatorName'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly pathways: CompliancePathway.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaSecSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +70,39 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsLicensedProfessional'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLicensedProfessional: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionScope'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdictionScope: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RootCid'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace OperatorProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorProfile, OperatorProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaSecReceipt, Iso3166UsaSecReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorProfile.Props = keyof OperatorProfile.Props,
-  > = $Osdk.Instance<OperatorProfile, OPTIONS, K>;
+    K extends keyof Iso3166UsaSecReceipt.Props = keyof Iso3166UsaSecReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaSecReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorProfile.Props = keyof OperatorProfile.Props,
+    K extends keyof Iso3166UsaSecReceipt.Props = keyof Iso3166UsaSecReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorProfile extends $ObjectTypeDefinition {
+export interface Iso3166UsaSecReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorProfile';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Iso3166UsaSecReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorProfile.ObjectSet;
-    props: OperatorProfile.Props;
-    linksType: OperatorProfile.Links;
-    strictProps: OperatorProfile.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'OperatorProfile';
-    description: 'An independent operator navigating SEC-specific public-procurement or regulatory compliance obligations.';
-    displayName: 'Operator Profile';
+    objectSet: Iso3166UsaSecReceipt.ObjectSet;
+    props: Iso3166UsaSecReceipt.Props;
+    linksType: Iso3166UsaSecReceipt.Links;
+    strictProps: Iso3166UsaSecReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaSecReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-SEC.';
+    displayName: 'ISO3166-USA-SEC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pathways: $ObjectMetadata.Link<CompliancePathway, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaSecSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +205,39 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLicensedProfessional'
+       *   display name: 'OntologyVerificationState'
        */
-      isLicensedProfessional: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionScope'
+       *   display name: 'ReceiptId'
        */
-      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RootCid'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'SchemeEntryId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorProfile';
+    rid: 'ri.Iso3166UsaSecReceipt';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorProfile = {
+export const Iso3166UsaSecReceipt = {
   type: 'object',
-  apiName: 'OperatorProfile',
+  apiName: 'Iso3166UsaSecReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorProfile',
+    rid: 'ri.Iso3166UsaSecReceipt',
   },
-} satisfies OperatorProfile & { internalDoNotUseMetadata: { rid: string } } as OperatorProfile;
+} satisfies Iso3166UsaSecReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaSecReceipt;
