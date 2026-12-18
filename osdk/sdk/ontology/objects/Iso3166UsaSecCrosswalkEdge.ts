@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAnchor } from './RegulatoryAnchor.js';
+import type { Iso3166UsaSecConceptNode } from './Iso3166UsaSecConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace VerificationRun {
+export namespace Iso3166UsaSecCrosswalkEdge {
   export type PropertyKeys =
-    | 'anchorsChecked'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'driftCount'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'runId'
-    | 'startedAt'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anchors: RegulatoryAnchor.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166UsaSecConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnchorsChecked'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly anchorsChecked: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +58,9 @@ export namespace VerificationRun {
     /**
      *   property status: active
      *
-     *   display name: 'DriftCount'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly driftCount: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace VerificationRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'MappingRelation'
      */
-    readonly runId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace VerificationRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<VerificationRun, VerificationRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaSecCrosswalkEdge, Iso3166UsaSecCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VerificationRun.Props = keyof VerificationRun.Props,
-  > = $Osdk.Instance<VerificationRun, OPTIONS, K>;
+    K extends keyof Iso3166UsaSecCrosswalkEdge.Props = keyof Iso3166UsaSecCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166UsaSecCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VerificationRun.Props = keyof VerificationRun.Props,
+    K extends keyof Iso3166UsaSecCrosswalkEdge.Props = keyof Iso3166UsaSecCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface VerificationRun extends $ObjectTypeDefinition {
+export interface Iso3166UsaSecCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'VerificationRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Iso3166UsaSecCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: VerificationRun.ObjectSet;
-    props: VerificationRun.Props;
-    linksType: VerificationRun.Links;
-    strictProps: VerificationRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'VerificationRun';
-    description: 'A single execution of tools/verify_citations.cljk that re-fetches all regulatory anchors and checks for drift.';
-    displayName: 'Verification Run';
+    objectSet: Iso3166UsaSecCrosswalkEdge.ObjectSet;
+    props: Iso3166UsaSecCrosswalkEdge.Props;
+    linksType: Iso3166UsaSecCrosswalkEdge.Links;
+    strictProps: Iso3166UsaSecCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166UsaSecCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-USA-SEC concepts to external registries.';
+    displayName: 'ISO3166-USA-SEC Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface VerificationRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anchors: $ObjectMetadata.Link<RegulatoryAnchor, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166UsaSecConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnchorsChecked'
+       *   display name: 'CanonicalTargetId'
        */
-      anchorsChecked: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +193,9 @@ export interface VerificationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DriftCount'
+       *   display name: 'CrosswalkEdgeId'
        */
-      driftCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface VerificationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'MappingRelation'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface VerificationRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.VerificationRun';
+    rid: 'ri.Iso3166UsaSecCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const VerificationRun = {
+export const Iso3166UsaSecCrosswalkEdge = {
   type: 'object',
-  apiName: 'VerificationRun',
+  apiName: 'Iso3166UsaSecCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.VerificationRun',
+    rid: 'ri.Iso3166UsaSecCrosswalkEdge',
   },
-} satisfies VerificationRun & { internalDoNotUseMetadata: { rid: string } } as VerificationRun;
+} satisfies Iso3166UsaSecCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaSecCrosswalkEdge;

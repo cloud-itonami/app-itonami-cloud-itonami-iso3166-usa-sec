@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerRegulatoryAnchor {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anchorId: {
-      displayName: 'AnchorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    cfrTitle: {
-      displayName: 'CfrTitle';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,44 +53,32 @@ export namespace registerRegulatoryAnchor {
       nullable: false;
       type: 'string';
     };
-    isAbsenceVerified: {
-      displayName: 'IsAbsenceVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastVerifiedAt: {
-      displayName: 'LastVerifiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    occurrenceCount: {
-      displayName: 'OccurrenceCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    pathwayId: {
-      displayName: 'PathwayId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    quotedSpan: {
-      displayName: 'QuotedSpan';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    runId: {
-      displayName: 'RunId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sectionLabel: {
-      displayName: 'SectionLabel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -104,14 +98,16 @@ export namespace registerRegulatoryAnchor {
   };
 
   /**
-   * Register a new verified regulatory anchor from the eCFR versioner API with byte-exact quoted spans.
+   * Record a verified crosswalk edge from ISO3166-USA-SEC.
    */
   export interface Params {
-    readonly anchorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cfrTitle: ActionParam.PrimitiveType<'integer'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -119,19 +115,15 @@ export namespace registerRegulatoryAnchor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAbsenceVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occurrenceCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pathwayId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly quotedSpan: ActionParam.PrimitiveType<'string'>;
-
-    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly sectionLabel: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +133,70 @@ export namespace registerRegulatoryAnchor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new verified regulatory anchor from the eCFR versioner API with byte-exact quoted spans.
+     * Record a verified crosswalk edge from ISO3166-USA-SEC.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerRegulatoryAnchor.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerRegulatoryAnchor.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new verified regulatory anchor from the eCFR versioner API with byte-exact quoted spans.
+ * Record a verified crosswalk edge from ISO3166-USA-SEC.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} anchorId
- * @param {ActionParam.PrimitiveType<"integer">} cfrTitle
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAbsenceVerified]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [occurrenceCount]
- * @param {ActionParam.PrimitiveType<"string">} [pathwayId]
- * @param {ActionParam.PrimitiveType<"string">} quotedSpan
- * @param {ActionParam.PrimitiveType<"string">} [runId]
- * @param {ActionParam.PrimitiveType<"string">} sectionLabel
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerRegulatoryAnchor extends ActionDefinition<registerRegulatoryAnchor.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerRegulatoryAnchor';
-    description: 'Register a new verified regulatory anchor from the eCFR versioner API with byte-exact quoted spans.';
-    displayName: 'Register Regulatory Anchor';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-USA-SEC.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      RegulatoryAnchor: {
+      Iso3166UsaSecCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerRegulatoryAnchor.ParamsDefinition;
-    rid: 'ri.action.register-regulatory-anchor';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-regulatory-anchor';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: registerRegulatoryAnchor.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'registerRegulatoryAnchor';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'register-regulatory-anchor';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerRegulatoryAnchor: registerRegulatoryAnchor = {
-  apiName: 'registerRegulatoryAnchor',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'register-regulatory-anchor',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

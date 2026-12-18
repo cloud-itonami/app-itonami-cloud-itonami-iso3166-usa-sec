@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,292 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objRegulatoryAnchor = defineObject({
-  apiName: "RegulatoryAnchor",
-  displayName: "Regulatory Anchor",
-  pluralDisplayName: "Regulatory Anchors",
-  description: "A verified citation point within CFR titles 2, 17, or 48, carrying byte-exact quoted spans and occurrence counts from the eCFR versioner API.",
-  primaryKeyPropertyApiName: "anchorId",
-  titlePropertyApiName: "anchorId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIso3166UsaSecSchemeEntry = defineObject({
+  apiName: "Iso3166UsaSecSchemeEntry",
+  displayName: "ISO3166-USA-SEC Scheme Entry",
+  pluralDisplayName: "ISO3166-USA-SEC Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-USA-SEC).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    anchorId: str(),
-    cfrTitle: int(),
-    sectionLabel: str(),
-    quotedSpan: str(),
-    occurrenceCount: int(),
-    isAbsenceVerified: bool(),
-    lastVerifiedAt: ts(),
-    pathwayId: str(),
-    runId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCompliancePathway = defineObject({
-  apiName: "CompliancePathway",
-  displayName: "Compliance Pathway",
-  pluralDisplayName: "Compliance Pathways",
-  description: "A navigable sequence of regulatory anchors and obligations for a specific compliance objective within SEC jurisdiction.",
-  primaryKeyPropertyApiName: "pathwayId",
-  titlePropertyApiName: "pathwayId",
+export const objIso3166UsaSecConceptNode = defineObject({
+  apiName: "Iso3166UsaSecConceptNode",
+  displayName: "ISO3166-USA-SEC Concept Node",
+  pluralDisplayName: "ISO3166-USA-SEC Concept Nodes",
+  description: "Deterministic classification node implementing oac.KuniChiikiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    pathwayId: str(),
-    pathwayName: str(),
-    objectiveDescription: str(),
-    isPubliclyAvailable: bool(),
-    operatorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCitationCatalogEntry = defineObject({
-  apiName: "CitationCatalogEntry",
-  displayName: "Citation Catalog Entry",
-  pluralDisplayName: "Citation Catalog Entrys",
-  description: "A single entry in the 21-anchor citation catalog, recording the type of finding (quote, counted occurrence, or checked absence).",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
+export const objIso3166UsaSecCrosswalkEdge = defineObject({
+  apiName: "Iso3166UsaSecCrosswalkEdge",
+  displayName: "ISO3166-USA-SEC Crosswalk Edge",
+  pluralDisplayName: "ISO3166-USA-SEC Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISO3166-USA-SEC concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entryId: str(),
-    findingType: str(),
-    sourceUrl: str(),
-    byteExactMatch: bool(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objIso3166UsaSecReceipt = defineObject({
+  apiName: "Iso3166UsaSecReceipt",
+  displayName: "ISO3166-USA-SEC Yataverse Receipt",
+  pluralDisplayName: "ISO3166-USA-SEC Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-SEC.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
     verifiedAt: ts(),
-    anchorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objOperatorProfile = defineObject({
-  apiName: "OperatorProfile",
-  displayName: "Operator Profile",
-  pluralDisplayName: "Operator Profiles",
-  description: "An independent operator navigating SEC-specific public-procurement or regulatory compliance obligations.",
-  primaryKeyPropertyApiName: "operatorId",
-  titlePropertyApiName: "operatorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    operatorId: str(),
-    operatorName: str(),
-    jurisdictionScope: str(),
-    isLicensedProfessional: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGovernanceArtifact = defineObject({
-  apiName: "GovernanceArtifact",
-  displayName: "Governance Artifact",
-  pluralDisplayName: "Governance Artifacts",
-  description: "A governance document or policy artifact within the blueprint, such as GOVERNANCE.md, SECURITY.md, or CODE_OF_CONDUCT.md.",
-  primaryKeyPropertyApiName: "artifactId",
-  titlePropertyApiName: "artifactId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    artifactId: str(),
-    artifactType: str(),
-    filePath: str(),
-    licenseIdentifier: str(),
-    lastModifiedAt: ts(),
-    pathwayId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objVerificationRun = defineObject({
-  apiName: "VerificationRun",
-  displayName: "Verification Run",
-  pluralDisplayName: "Verification Runs",
-  description: "A single execution of tools/verify_citations.cljk that re-fetches all regulatory anchors and checks for drift.",
-  primaryKeyPropertyApiName: "runId",
-  titlePropertyApiName: "runId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    runId: str(),
-    status: str(),
-    anchorsChecked: int(),
-    driftCount: int(),
-    startedAt: ts(),
-    completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkPathwayContainsAnchor = defineLink({
-  apiName: "pathwayContainsAnchor",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objCompliancePathway,
+    object: objIso3166UsaSecSchemeEntry,
     metadata: {
-      apiName: "anchors",
-      displayName: "anchors",
-      pluralDisplayName: "anchors",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegulatoryAnchor,
+    object: objIso3166UsaSecConceptNode,
     metadata: {
-      apiName: "pathways",
-      displayName: "pathways",
-      pluralDisplayName: "pathways",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "pathwayId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkAnchorHasCatalogEntry = defineLink({
-  apiName: "anchorHasCatalogEntry",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objRegulatoryAnchor,
+    object: objIso3166UsaSecConceptNode,
     metadata: {
-      apiName: "catalogEntries",
-      displayName: "catalogEntries",
-      pluralDisplayName: "catalogEntries",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCitationCatalogEntry,
+    object: objIso3166UsaSecCrosswalkEdge,
     metadata: {
-      apiName: "anchor",
-      displayName: "anchor",
-      pluralDisplayName: "anchor",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "anchorId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkOperatorFollowsPathway = defineLink({
-  apiName: "operatorFollowsPathway",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objOperatorProfile,
+    object: objIso3166UsaSecSchemeEntry,
     metadata: {
-      apiName: "pathways",
-      displayName: "pathways",
-      pluralDisplayName: "pathways",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCompliancePathway,
+    object: objIso3166UsaSecReceipt,
     metadata: {
-      apiName: "operators",
-      displayName: "operators",
-      pluralDisplayName: "operators",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "operatorId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkVerificationRunCoversAnchor = defineLink({
-  apiName: "verificationRunCoversAnchor",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iso3166UsaSecToRepositoryAnchor",
   one: {
-    object: objVerificationRun,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "anchors",
-      displayName: "anchors",
-      pluralDisplayName: "anchors",
+      apiName: "iso3166UsaSecGovernedRecords",
+      displayName: "iso3166UsaSecGovernedRecords",
+      pluralDisplayName: "iso3166UsaSecGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegulatoryAnchor,
+    object: objIso3166UsaSecSchemeEntry,
     metadata: {
-      apiName: "runs",
-      displayName: "runs",
-      pluralDisplayName: "runs",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "runId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkPathwayGovernedByArtifact = defineLink({
-  apiName: "pathwayGovernedByArtifact",
+export const linkToCanonicalParent = defineLink({
+  apiName: "iso3166UsaSecToCanonicalParent",
   one: {
-    object: objCompliancePathway,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "governanceArtifacts",
-      displayName: "governanceArtifacts",
-      pluralDisplayName: "governanceArtifacts",
+      apiName: "iso3166UsaSecSchemeItems",
+      displayName: "iso3166UsaSecSchemeItems",
+      pluralDisplayName: "iso3166UsaSecSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGovernanceArtifact,
+    object: objIso3166UsaSecSchemeEntry,
     metadata: {
-      apiName: "pathways",
-      displayName: "pathways",
-      pluralDisplayName: "pathways",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "pathwayId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterRegulatoryAnchor = defineCreateObjectAction({
-  objectType: objRegulatoryAnchor,
-  apiName: "register-regulatory-anchor",
-  displayName: "Register Regulatory Anchor",
-  description: "Register a new verified regulatory anchor from the eCFR versioner API with byte-exact quoted spans.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIso3166UsaSecSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISO3166-USA-SEC scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    anchorId: reqStr(),
-    cfrTitle: reqInt(),
-    sectionLabel: reqStr(),
-    quotedSpan: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -323,17 +363,17 @@ export const actionRegisterRegulatoryAnchor = defineCreateObjectAction({
   },
 });
 
-export const actionInitiateVerificationRun = defineCreateObjectAction({
-  objectType: objVerificationRun,
-  apiName: "initiate-verification-run",
-  displayName: "Initiate Verification Run",
-  description: "Trigger a citation verification run that re-fetches all anchors and checks for drift.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIso3166UsaSecConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISO3166-USA-SEC concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    runId: reqStr(),
-    status: reqStr(),
-    anchorsChecked: reqInt(),
-    driftCount: reqInt(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -342,55 +382,17 @@ export const actionInitiateVerificationRun = defineCreateObjectAction({
   },
 });
 
-export const actionComposeCompliancePathway = defineCreateObjectAction({
-  objectType: objCompliancePathway,
-  apiName: "compose-compliance-pathway",
-  displayName: "Compose Compliance Pathway",
-  description: "Create a new compliance pathway by linking regulatory anchors into a navigable sequence.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIso3166UsaSecCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISO3166-USA-SEC.",
   status: "active",
   parameterConfiguration: {
-    pathwayId: reqStr(),
-    pathwayName: reqStr(),
-    objectiveDescription: reqStr(),
-    isPubliclyAvailable: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEnrollOperatorProfile = defineCreateObjectAction({
-  objectType: objOperatorProfile,
-  apiName: "enroll-operator-profile",
-  displayName: "Enroll Operator Profile",
-  description: "Register an independent operator for compliance navigation within the SEC jurisdiction scope.",
-  status: "active",
-  parameterConfiguration: {
-    operatorId: reqStr(),
-    operatorName: reqStr(),
-    jurisdictionScope: reqStr(),
-    isLicensedProfessional: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagCitationDrift = defineCreateObjectAction({
-  objectType: objCitationCatalogEntry,
-  apiName: "flag-citation-drift",
-  displayName: "Flag Citation Drift",
-  description: "Mark a catalog entry as drifted when verification detects a mismatch against live source text.",
-  status: "active",
-  parameterConfiguration: {
-    entryId: reqStr(),
-    findingType: reqStr(),
-    sourceUrl: reqStr(),
-    byteExactMatch: reqBool(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

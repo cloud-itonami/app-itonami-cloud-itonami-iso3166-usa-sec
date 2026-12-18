@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePathway } from './CompliancePathway.js';
-import type { CitationCatalogEntry } from './CitationCatalogEntry.js';
-import type { VerificationRun } from './VerificationRun.js';
+import type { Iso3166UsaSecConceptNode } from './Iso3166UsaSecConceptNode.js';
+import type { Iso3166UsaSecReceipt } from './Iso3166UsaSecReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryAnchor {
+export namespace Iso3166UsaSecSchemeEntry {
   export type PropertyKeys =
-    | 'anchorId'
-    | 'cfrTitle'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAbsenceVerified'
-    | 'lastVerifiedAt'
-    | 'occurrenceCount'
-    | 'pathwayId'
-    | 'quotedSpan'
-    | 'runId'
-    | 'sectionLabel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogEntries: CitationCatalogEntry.ObjectSet;
-    readonly pathways: $SingleLinkAccessor<CompliancePathway>;
-    readonly runs: $SingleLinkAccessor<VerificationRun>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166UsaSecConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166UsaSecReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnchorId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly anchorId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CfrTitle'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cfrTitle: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,45 +88,33 @@ export namespace RegulatoryAnchor {
     /**
      *   property status: active
      *
-     *   display name: 'IsAbsenceVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAbsenceVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastVerifiedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurrenceCount'
+     *   display name: 'RevisionLabel'
      */
-    readonly occurrenceCount: $PropType['integer'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PathwayId'
+     *   display name: 'SchemeCode'
      */
-    readonly pathwayId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuotedSpan'
+     *   display name: 'SchemeEntryId'
      */
-    readonly quotedSpan: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RunId'
-     */
-    readonly runId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SectionLabel'
-     */
-    readonly sectionLabel: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -135,35 +130,35 @@ export namespace RegulatoryAnchor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryAnchor, RegulatoryAnchor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaSecSchemeEntry, Iso3166UsaSecSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAnchor.Props = keyof RegulatoryAnchor.Props,
-  > = $Osdk.Instance<RegulatoryAnchor, OPTIONS, K>;
+    K extends keyof Iso3166UsaSecSchemeEntry.Props = keyof Iso3166UsaSecSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166UsaSecSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAnchor.Props = keyof RegulatoryAnchor.Props,
+    K extends keyof Iso3166UsaSecSchemeEntry.Props = keyof Iso3166UsaSecSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryAnchor extends $ObjectTypeDefinition {
+export interface Iso3166UsaSecSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryAnchor';
-  primaryKeyApiName: 'anchorId';
+  apiName: 'Iso3166UsaSecSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryAnchor.ObjectSet;
-    props: RegulatoryAnchor.Props;
-    linksType: RegulatoryAnchor.Links;
-    strictProps: RegulatoryAnchor.StrictProps;
-    requiredProps: 'anchorId';
-    apiName: 'RegulatoryAnchor';
-    description: 'A verified citation point within CFR titles 2, 17, or 48, carrying byte-exact quoted spans and occurrence counts from the eCFR versioner API.';
-    displayName: 'Regulatory Anchor';
+    objectSet: Iso3166UsaSecSchemeEntry.ObjectSet;
+    props: Iso3166UsaSecSchemeEntry.Props;
+    linksType: Iso3166UsaSecSchemeEntry.Links;
+    strictProps: Iso3166UsaSecSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166UsaSecSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-USA-SEC).';
+    displayName: 'ISO3166-USA-SEC Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,32 +166,39 @@ export interface RegulatoryAnchor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntries: $ObjectMetadata.Link<CitationCatalogEntry, true>;
-      pathways: $ObjectMetadata.Link<CompliancePathway, false>;
-      runs: $ObjectMetadata.Link<VerificationRun, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166UsaSecConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166UsaSecReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'anchorId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnchorId'
+       *   display name: 'CanonicalParentScheme'
        */
-      anchorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CfrTitle'
+       *   display name: 'CanonicalTargetId'
        */
-      cfrTitle: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,45 +226,33 @@ export interface RegulatoryAnchor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAbsenceVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isAbsenceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastVerifiedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurrenceCount'
+       *   display name: 'RevisionLabel'
        */
-      occurrenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PathwayId'
+       *   display name: 'SchemeCode'
        */
-      pathwayId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuotedSpan'
+       *   display name: 'SchemeEntryId'
        */
-      quotedSpan: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RunId'
-       */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SectionLabel'
-       */
-      sectionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -276,21 +266,21 @@ export interface RegulatoryAnchor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryAnchor';
+    rid: 'ri.Iso3166UsaSecSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'anchorId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryAnchor = {
+export const Iso3166UsaSecSchemeEntry = {
   type: 'object',
-  apiName: 'RegulatoryAnchor',
+  apiName: 'Iso3166UsaSecSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'anchorId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryAnchor',
+    rid: 'ri.Iso3166UsaSecSchemeEntry',
   },
-} satisfies RegulatoryAnchor & { internalDoNotUseMetadata: { rid: string } } as RegulatoryAnchor;
+} satisfies Iso3166UsaSecSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaSecSchemeEntry;
